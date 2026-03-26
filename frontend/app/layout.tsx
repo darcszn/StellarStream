@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ToastProvider } from "@/components/toast-provider";
 import { WalletProvider } from "@/lib/wallet-context";
+import { StellarProvider } from "@/lib/stellar-provider";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -33,11 +34,13 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${lato.variable} ${poppins.variable} antialiased flex flex-col min-h-screen`}>
         <WalletProvider>
-          <Nav />
-          <main className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <StellarProvider>
+            <Nav />
+            <main className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </StellarProvider>
           <ToastProvider />
         </WalletProvider>
       </body>

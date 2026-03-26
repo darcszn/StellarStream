@@ -127,6 +127,15 @@ export const toast = {
     });
   },
 
+  withdrawalSuccess: (amount: string, token: string, txHash: string) => {
+    toast.success({
+      title: "Withdrawal Complete",
+      description: `${amount} ${token} transferred successfully`,
+      txHash,
+      duration: 6000,
+    });
+  },
+
   streamCancelled: (txHash: string) => {
     toast.info({
       title: "Stream Cancelled",
@@ -143,3 +152,6 @@ export const toast = {
     });
   },
 };
+
+// Alias for spec compliance
+export const useToast = () => toast;
